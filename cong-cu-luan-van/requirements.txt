@@ -1,0 +1,6 @@
+requests
+beautifulsoup4
+mcp[cli]<2
+scholarly
+python-docx
+pymupdf

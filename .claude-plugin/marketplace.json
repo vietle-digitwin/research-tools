@@ -1,0 +1,7 @@
+{
+  "name": "cong-cu-luan-van-local",
+  "owner": { "name": "Lê Tuấn Việt" },
+  "plugins": [
+    { "name": "cong-cu-luan-van", "source": "./cong-cu-luan-van", "description": "Tìm tài liệu và viết luận văn" }
+  ]
+}

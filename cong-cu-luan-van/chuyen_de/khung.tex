@@ -1,0 +1,196 @@
+% Chuyên đề luận văn thạc sĩ, trình bày theo Mẫu ĐATN 2019 (ĐH Bách khoa Hà Nội).
+% Các chỗ giữ chỗ dạng %%TÊN%% được dung_tex.py thay bằng INFO và nội dung trong file noi_dung.py.
+% Biên dịch: XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX), chạy 2 lần để cập nhật mục lục.
+\documentclass[12pt,a4paper,oneside]{report}
+\makeatletter\renewcommand\normalsize{\@setfontsize\normalsize{13}{15.6}}\makeatother % chữ 13 pt theo mẫu
+
+% ---------- Phông, ngôn ngữ ----------
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+
+% ---------- Lề theo mẫu: trái 3,5 cm; phải 2,5 cm; trên, dưới 2 cm ----------
+\usepackage[a4paper,left=3.5cm,right=2.5cm,top=2cm,bottom=2cm,includefoot]{geometry}
+\linespread{1.05}                          % ~ giãn dòng 1,1 của Word
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{3pt}                  % cách đoạn trước 3 pt
+\setlength{\emergencystretch}{2em}         % cho phép giãn dòng khi gặp từ dài không ngắt được
+\usepackage{ragged2e}
+\usepackage{indentfirst}                   % thụt đầu dòng cả đoạn đầu sau tiêu đề
+\usepackage{needspace}                     % bảng không bị bỏ lại 1 – 2 dòng ở cuối trang
+
+% ---------- Gói ----------
+\usepackage{graphicx,array,tabularx,xltabular,colortbl,xcolor,multirow}
+\usepackage{titlesec,caption,enumitem,setspace}
+\usepackage[titles]{tocloft}   % tiêu đề mục lục dùng định dạng chương (in hoa, căn giữa)
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{url}
+\urlstyle{same}
+
+% Mọi ô bảng nền trắng (đổi mã màu ở đây nếu muốn tô lại)
+\definecolor{pbnhan}{HTML}{FFFFFF}
+\definecolor{pbtieude}{HTML}{FFFFFF}
+\definecolor{pbnen}{HTML}{FFFFFF}
+
+% ---------- Tiêu đề: CHƯƠNG 1. TÊN CHƯƠNG (in hoa, đậm, căn giữa) ----------
+\titleformat{\chapter}[block]{\centering\bfseries\fontsize{13}{16}\selectfont}
+  {CHƯƠNG \thechapter.}{0.5em}{\MakeUppercase}
+% \titlespacing (không dấu *) để đoạn đầu sau tiêu đề cũng thụt dòng
+\titlespacing{\chapter}{0pt}{0pt}{12pt}
+\titleformat{\section}{\bfseries\fontsize{13}{16}\selectfont}{\thesection}{1em}{}
+\titlespacing{\section}{0pt}{6pt}{3pt}
+\titleformat{\subsection}{\bfseries\fontsize{13}{16}\selectfont}{\thesubsection}{1em}{}
+\titlespacing{\subsection}{0pt}{6pt}{3pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% Chương không đánh số (MỤC LỤC, KẾT LUẬN, TÀI LIỆU THAM KHẢO)
+\newcommand{\chuongkhongso}[1]{%
+  \chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
+
+% ---------- Chú thích: "Bảng 1.1 Tên bảng", cỡ 12, căn giữa, bảng ghi phía trên ----------
+\captionsetup{font={stretch=1,small},labelfont=bf,labelsep=space,justification=centering}
+\captionsetup[table]{position=top,skip=4pt}
+\gappto\captionsvietnamese{% polyglossia nạp tên mục ở đây; thêm vào để không bị ghi đè
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH VẼ}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+
+% ---------- Mục lục ----------
+\renewcommand{\cftchappresnum}{CHƯƠNG }
+\renewcommand{\cftchapaftersnum}{.}
+\setlength{\cftchapnumwidth}{6.5em}
+\renewcommand{\cfttabpresnum}{Bảng }
+\setlength{\cfttabnumwidth}{4.5em}
+\renewcommand{\cftdotsep}{1}
+
+% ---------- Số trang giữa chân trang ----------
+\pagestyle{plain}
+
+% ---------- Bảng phản biện (2 cột) ----------
+\newenvironment{phanbien}{%
+  \par\smallskip\noindent\textbf{\textit{Mô hình phản biện mục \thesection}}\par\nopagebreak
+  \small\renewcommand{\arraystretch}{1.15}%
+  \xltabular{\linewidth}{|>{\RaggedRight}p{3.2cm}|X|}\hline}
+  {\endxltabular\normalsize}
+
+% ---------- Thông tin đề tài (sửa tại đây) ----------
+\newcommand{\tentruong}{%%TRUONG%%}
+\newcommand{\loaibaocao}{%%LOAI%%}
+\newcommand{\chuyende}{%%CHUYENDE%%}
+\newcommand{\tendetai}{}  % lấy từ TITLE
+\newcommand{\hocvien}{\MakeUppercase{%%HOCVIEN%%}}
+\newcommand{\emailhv}{%%EMAIL%%}
+\newcommand{\nganh}{}                                     % để trống: không in dòng Ngành
+\newcommand{\chuyennganh}{Chuyên ngành %%CHUYENNGANH%%}
+\newcommand{\gvhd}{%%GVHD%%}
+\newcommand{\bomon}{%%NCM%%}
+\newcommand{\vien}{%%TRUONG_DV%%}
+\newcommand{\thoigian}{%%THOIGIAN%%}
+
+\begin{document}
+
+% =================== BÌA ===================
+\begin{titlepage}
+\centering
+{\bfseries\fontsize{15}{18}\selectfont \tentruong\par}
+\vspace{4.5cm}
+{\bfseries\fontsize{25}{30}\selectfont \loaibaocao\par}
+\vspace{0.4cm}
+{\bfseries\fontsize{16}{20}\selectfont \chuyende\par}
+\vspace{0.6cm}
+{\bfseries\fontsize{20}{27}\selectfont \MakeUppercase{\tendetai}\par}
+\vspace{1.2cm}
+{\bfseries\fontsize{14}{17}\selectfont \hocvien\par}
+\ifx\emailhv\empty\else{\emailhv\par}\fi
+\vspace{0.4cm}
+{\bfseries\fontsize{14}{17}\selectfont \ifx\nganh\empty\else\nganh\par\fi \chuyennganh\par}
+\vfill
+\begin{flushleft}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}p{4.6cm}p{5.2cm}c@{}}
+\textbf{Giảng viên hướng dẫn:} & \gvhd & \rule{3.6cm}{0.4pt}\\[-6pt]
+ & & {\scriptsize Chữ ký của GVHD}\\
+\textbf{NCM:} & \bomon & \\
+\textbf{Khoa:} & %%KHOA%% & \\
+\textbf{Trường:} & \vien & \\
+\end{tabular}
+\end{flushleft}
+\vspace{2.5cm}
+{\bfseries \thoigian\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+% =================== ĐỀ TÀI ===================
+\chapter*{ĐỀ TÀI}
+\noindent\begin{tabular}{@{}>{\RaggedRight}p{4.2cm}p{10.2cm}@{}}
+\textbf{Tên đề tài:} & %%TENDETAI%%\\[4pt]
+\textbf{Chuyên đề:} & %%MOTA_CHUYENDE%%\\[4pt]
+\textbf{Học viên:} & %%HOCVIEN%%\\[4pt]
+\textbf{Giảng viên hướng dẫn:} & \gvhd\\
+\end{tabular}
+
+\bigskip
+\textbf{Nhiệm vụ:} %%NHIEMVU%%
+
+\vfill
+\begin{flushright}
+\begin{tabular}{c}
+Giảng viên hướng dẫn\\
+{\small\textit{(Ký và ghi rõ họ tên)}}\\[2.5cm]
+\gvhd
+\end{tabular}
+\end{flushright}
+
+% =================== TÓM TẮT ===================
+\chapter*{Tóm tắt nội dung chuyên đề}
+%%TOMTAT%%
+
+\vspace{0.8cm}
+\begin{flushright}
+\begin{tabular}{c}
+Học viên thực hiện\\
+{\small\textit{(Ký và ghi rõ họ tên)}}\\[2cm]
+%%HOCVIEN%%
+\end{tabular}
+\end{flushright}
+
+% =================== MỤC LỤC, DANH MỤC ===================
+\clearpage
+\tableofcontents
+\clearpage
+\listoftables
+
+% =================== NỘI DUNG ===================
+\clearpage
+\pagenumbering{arabic}
+\setcounter{chapter}{%%CHUONG_TRUOC%%}
+\chapter{%%CHUONG%%}
+
+%%NOIDUNG%%
+
+% =================== KẾT LUẬN ===================
+\chuongkhongso{KẾT LUẬN}
+%%KETLUAN%%
+
+% =================== THUẬT NGỮ ===================
+%%THUATNGU%%
+
+% =================== TÀI LIỆU THAM KHẢO (IEEE, theo thứ tự trích dẫn) ===================
+\clearpage
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+\titleformat{\chapter}[block]{\centering\bfseries\fontsize{13}{16}\selectfont}{}{0pt}{}
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+%%TLTK%%
+\end{thebibliography}}
+
+\end{document}

@@ -1,0 +1,9 @@
+*.zip
+__pycache__/
+*.pyc
+ket_qua_tim_kiem/
+_openalex_abstracts.json
+chuyen_de/mau/main*
+chuyen_de/mau/phu_luc_phan_bien*
+chuyen_de/mau/*.md
+*.pdf

@@ -1,0 +1,7 @@
+{
+  "name": "cong-cu-luan-van",
+  "version": "1.0.0",
+  "description": "Công cụ tìm tài liệu khoa học (OpenAlex, Google Scholar; CSV + BibTeX; server MCP) và viết luận văn: dựng chuyên đề LaTeX/PDF/Markdown theo mẫu ĐATN 2019 ĐHBK Hà Nội, kiểm trích dẫn, quy ước viết, bộ skill phản biện academic-research-skills.",
+  "author": { "name": "Lê Tuấn Việt" },
+  "keywords": ["luận văn", "tài liệu tham khảo", "openalex", "latex", "phản biện"]
+}

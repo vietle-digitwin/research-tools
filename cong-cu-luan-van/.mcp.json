@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tim-tai-lieu": {
+      "command": "python",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/tim_tai_lieu/google_scholar_server.py"]
+    }
+  }
+}
