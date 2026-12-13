@@ -47,12 +47,6 @@ In tiếng Việt ra console: `$env:PYTHONIOENCODING="utf-8"`. Biến tùy chọ
 
 Trong Claude chỉ cần nói: "tìm tài liệu về …", "dựng lại chuyên đề", "lưu bản draft", "phản biện chuyên đề" (`/academic-paper-reviewer`).
 
-## Khác với bản đang dùng trong thư mục luận văn
-
-- `dung_tex.py`/`dung_md.py` thay `tex1.py`/`md1.py`: nhận đường dẫn file nội dung; thông tin bìa lấy từ `INFO` thay vì sửa `khung.tex`; danh mục Word `[n]` là tùy chọn (`DOCX_TLTK`); `BIB` (tên cũ `BIB_M2` vẫn đọc được); `CHUONG_SO` cho chương khác 1.
-- Sửa lỗi thứ tự trích dẫn: `[n]` và `[@Khoa]` được đánh số trong cùng một lượt, đúng thứ tự xuất hiện (IEEE). Đã thử trên nội dung draft_04: thân bài giống hệt, chỉ khác số thứ tự tài liệu.
-- Bỏ khoảng trắng kép trước "Bảng ~\ref".
-
 ## Giấy phép
 
 - `tim_tai_lieu/google_scholar_*.py` dựa trên [Google-Scholar-MCP-Server](https://github.com/JackKuo666/Google-Scholar-MCP-Server) (giấy phép MIT), đã chỉnh sửa và thêm OpenAlex; phần còn lại là công cụ riêng.
